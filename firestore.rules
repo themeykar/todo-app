@@ -1,0 +1,107 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default Deny: All access blocked unless explicitly allowed below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Document Path: /users/{userId}/tasks/{taskId}
+    // Fields:
+    //   - id: string (required, 1-50 chars) - unique ID of the task
+    //   - title: string (required, 1-150 chars) - task title
+    //   - description: string (optional, 0-1000 chars) - details
+    //   - category: string (required) - 'Work', 'Personal', 'Shopping', or 'Ideas'
+    //   - priority: string (required) - 'LOW', 'MEDIUM', 'HIGH'
+    //   - dueDate: string or null (optional, 0-20 chars) - date string (YYYY-MM-DD)
+    //   - completed: bool (required) - completion status
+    //   - dateCreated: string (required, ISO 8601 format) - creation timestamp
+    //   - subtasks: list of maps (required, max 50 items)
+    //     Each subtask map contains:
+    //       - id: string (required)
+    //       - text: string (required, 1-200 chars)
+    //       - completed: bool (required)
+    //
+    // ===============================================================
+
+    match /users/{userId}/tasks/{taskId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidTask(request.resource.data);
+      allow update: if isOwner(userId) 
+                    && isValidTask(request.resource.data)
+                    && request.resource.data.id == resource.data.id
+                    && request.resource.data.dateCreated == resource.data.dateCreated;
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the document path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate if task data conforms to our strict schema
+    function isValidTask(data) {
+      let requiredFields = ['id', 'title', 'category', 'priority', 'completed', 'dateCreated', 'subtasks'];
+      let allowedFields = ['id', 'title', 'description', 'category', 'priority', 'dueDate', 'completed', 'dateCreated', 'subtasks'];
+      
+      return hasRequiredFields(data, requiredFields)
+        && hasOnlyAllowedFields(data, allowedFields)
+        
+        // id validation
+        && data.id is string
+        && data.id.size() > 0 && data.id.size() <= 50
+        
+        // title validation
+        && data.title is string
+        && data.title.size() > 0 && data.title.size() <= 150
+        
+        // description validation (optional)
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
+        
+        // category validation (enum check)
+        && data.category in ['Work', 'Personal', 'Shopping', 'Ideas']
+        
+        // priority validation (enum check)
+        && data.priority in ['LOW', 'MEDIUM', 'HIGH']
+        
+        // dueDate validation (optional/nullable)
+        && (!('dueDate' in data) || data.dueDate == null || (data.dueDate is string && data.dueDate.size() <= 20))
+        
+        // completed validation
+        && data.completed is bool
+        
+        // dateCreated validation (regex for ISO 8601 timestamp)
+        && data.dateCreated is string
+        && data.dateCreated.matches("^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}.*Z$")
+        
+        // subtasks validation
+        && data.subtasks is list
+        && data.subtasks.size() <= 50;
+    }
+  }
+}

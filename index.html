@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo. | Minimalist Workspace</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Decorative Glowing Background Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header glass-card">
+            <div class="header-brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="6" fill="#2563eb"/>
+                        <path d="M7 12L10.5 15.5L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>todo.</h1>
+                    <span class="brand-tagline">MINIMALIST WORKSPACE</span>
+                </div>
+            </div>
+            
+            <div class="header-info">
+                <div class="date-widget">
+                    <span id="current-day" class="day-text">Tue, Jun 23</span>
+                    <span class="coordinates-text">UTC COORDINATES ACTIVE</span>
+                </div>
+                <div class="progress-widget">
+                    <span class="progress-label">Daily Progress:</span>
+                    <span id="daily-progress-pct" class="progress-value">0%</span>
+                    <div class="progress-bar-container">
+                        <div id="daily-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <!-- User Profile Info -->
+                <div id="user-profile" class="user-profile hidden">
+                    <div class="user-widget">
+                        <div class="user-avatar" id="user-avatar-container">
+                            <!-- Initials or Image -->
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="user-display-name">Loading...</span>
+                            <span class="user-email" id="user-display-email"></span>
+                        </div>
+                        <button id="signout-btn" class="btn-signout" title="Sign Out">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <div class="app-layout">
+            
+            <!-- LEFT COLUMN: SIDEBAR -->
+            <aside class="app-sidebar">
+                
+                <!-- METRICS CARD -->
+                <section class="glass-card metrics-card" id="metrics-section">
+                    <div class="card-header">
+                        <h2>METRICS</h2>
+                        <svg class="header-icon sparkle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="metrics-content">
+                        <div class="radial-progress-container">
+                            <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                                <circle class="radial-bg" cx="50" cy="50" r="40"></circle>
+                                <circle id="radial-bar" class="radial-bar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <div id="metrics-percentage" class="radial-text">0%</div>
+                        </div>
+                        <div class="completion-fraction">
+                            <span id="metrics-fraction" class="fraction-text">0/0</span>
+                            <span class="fraction-label">TASKS COMPLETED</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Active</span>
+                            <span id="metrics-active-count" class="metric-val">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Total Created</span>
+                            <span id="metrics-total-count" class="metric-val">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CATEGORIES CARD -->
+                <section class="glass-card categories-card">
+                    <div class="card-header">
+                        <h2>CATEGORIES</h2>
+                    </div>
+                    <ul class="categories-list" id="categories-list">
+                        <!-- All Tasks -->
+                        <li class="category-item active" data-category="all" id="cat-all">
+                            <div class="cat-info">
+                                <svg class="cat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="14" x="2" y="5" rx="2" ry="2"/>
+                                    <path d="M2 10h20M2 15h20M12 5v14"/>
+                                </svg>
+                                <span class="cat-name">All Tasks</span>
+                            </div>
+                            <span class="cat-count badge" id="count-all">0</span>
+                        </li>
+                        <!-- Work -->
+                        <li class="category-item" data-category="Work" id="cat-work">
+                            <div class="cat-info">
+                                <svg class="cat-icon text-work" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                                <span class="cat-name">Work</span>
+                            </div>
+                            <span class="cat-count badge" id="count-work">0</span>
+                        </li>
+                        <!-- Personal -->
+                        <li class="category-item" data-category="Personal" id="cat-personal">
+                            <div class="cat-info">
+                                <svg class="cat-icon text-personal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <span class="cat-name">Personal</span>
+                            </div>
+                            <span class="cat-count badge" id="count-personal">0</span>
+                        </li>
+                        <!-- Shopping -->
+                        <li class="category-item" data-category="Shopping" id="cat-shopping">
+                            <div class="cat-info">
+                                <svg class="cat-icon text-shopping" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                                <span class="cat-name">Shopping</span>
+                            </div>
+                            <span class="cat-count badge" id="count-shopping">0</span>
+                        </li>
+                        <!-- Ideas -->
+                        <li class="category-item" data-category="Ideas" id="cat-ideas">
+                            <div class="cat-info">
+                                <svg class="cat-icon text-ideas" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                                    <path d="M9 18h6M10 22h4"/>
+                                </svg>
+                                <span class="cat-name">Ideas</span>
+                            </div>
+                            <span class="cat-count badge" id="count-ideas">0</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- FILTERS & SORTING CARD -->
+                <section class="glass-card filters-card">
+                    <div class="card-header">
+                        <h2>FILTERS & SORTING</h2>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <!-- Search -->
+                        <div class="search-box">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="search-input" placeholder="Search tasks..." autocomplete="off">
+                        </div>
+
+                        <!-- Status Tab Filters -->
+                        <div class="filter-group">
+                            <label class="filter-label">STATUS</label>
+                            <div class="status-tabs">
+                                <button class="status-tab active" data-status="all">All</button>
+                                <button class="status-tab" data-status="active">Active</button>
+                                <button class="status-tab" data-status="completed">Completed</button>
+                            </div>
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="filter-group">
+                            <label for="priority-filter" class="filter-label">PRIORITY</label>
+                            <div class="select-wrapper">
+                                <select id="priority-filter">
+                                    <option value="all">All Priorities</option>
+                                    <option value="high">High Only</option>
+                                    <option value="medium">Medium Only</option>
+                                    <option value="low">Low Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sort By -->
+                        <div class="filter-group">
+                            <label for="sort-by" class="filter-label">SORT BY</label>
+                            <div class="sort-row">
+                                <div class="select-wrapper flex-grow">
+                                    <select id="sort-by">
+                                        <option value="dateCreated">Date Created</option>
+                                        <option value="dueDate">Due Date</option>
+                                        <option value="priority">Priority Level</option>
+                                    </select>
+                                </div>
+                                <button id="sort-dir-btn" class="icon-btn" title="Toggle Sort Direction">
+                                    <svg id="sort-direction-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <polyline points="19 12 12 19 5 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT COLUMN: MAIN CONTENT -->
+            <main class="app-main">
+                
+                <!-- CREATE TASK FORM -->
+                <section class="glass-card new-task-card" id="new-task-container">
+                    <!-- Collapsed Trigger Header -->
+                    <div class="task-form-collapsed" id="form-collapsed-trigger">
+                        <button class="add-task-btn" type="button">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </button>
+                        <span class="collapsed-placeholder-text">Create a new task...</span>
+                        <span class="collapsed-tip">EXPAND ON CLICK</span>
+                    </div>
+
+                    <!-- Expanded Fields Form -->
+                    <form id="task-form" class="task-form-expanded hidden">
+                        <div class="form-body">
+                            <!-- Title -->
+                            <div class="form-row">
+                                <input type="text" id="task-title-input" placeholder="Task title..." required autocomplete="off">
+                            </div>
+
+                            <!-- Description -->
+                            <div class="form-row">
+                                <textarea id="task-desc-input" placeholder="Add details or description (optional)..." rows="2"></textarea>
+                            </div>
+
+                            <!-- Controls: Category, Priority, Due Date -->
+                            <div class="form-controls-grid">
+                                <!-- Category -->
+                                <div class="input-group">
+                                    <label for="task-category-select">Category</label>
+                                    <div class="select-wrapper">
+                                        <select id="task-category-select">
+                                            <option value="Work">Work</option>
+                                            <option value="Personal">Personal</option>
+                                            <option value="Shopping">Shopping</option>
+                                            <option value="Ideas">Ideas</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Priority -->
+                                <div class="input-group">
+                                    <label>Priority</label>
+                                    <div class="priority-pills">
+                                        <label class="priority-pill pill-low">
+                                            <input type="radio" name="task-priority" value="LOW" checked>
+                                            <span>Low</span>
+                                        </label>
+                                        <label class="priority-pill pill-medium">
+                                            <input type="radio" name="task-priority" value="MEDIUM">
+                                            <span>Medium</span>
+                                        </label>
+                                        <label class="priority-pill pill-high">
+                                            <input type="radio" name="task-priority" value="HIGH">
+                                            <span>High</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Due Date -->
+                                <div class="input-group">
+                                    <label for="task-due-date">Due Date</label>
+                                    <input type="date" id="task-due-date" class="date-picker">
+                                </div>
+                            </div>
+
+                            <!-- Subtasks Section -->
+                            <div class="subtasks-creator-section">
+                                <label class="section-label">Subtasks</label>
+                                <div class="subtask-add-row">
+                                    <input type="text" id="subtask-temp-input" placeholder="Add subtask details..." autocomplete="off">
+                                    <button type="button" id="subtask-add-btn" class="action-sub-btn">Add</button>
+                                </div>
+                                <ul class="subtasks-temp-list" id="subtasks-temp-list">
+                                    <!-- Temporary subtasks are shown here before task submission -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Footer actions -->
+                        <div class="form-footer">
+                            <button type="button" id="form-cancel-btn" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Create Task</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ACTIVE BACKLOG (TASK LIST) -->
+                <section class="backlog-section">
+                    <div class="backlog-header">
+                        <div class="backlog-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"/>
+                                <line x1="8" y1="12" x2="21" y2="12"/>
+                                <line x1="8" y1="18" x2="21" y2="18"/>
+                                <circle cx="3" cy="6" r="1"/>
+                                <circle cx="3" cy="12" r="1"/>
+                                <circle cx="3" cy="18" r="1"/>
+                            </svg>
+                            <h2>ACTIVE BACKLOG</h2>
+                        </div>
+                        <span id="backlog-counter" class="backlog-count">Showing 0 tasks</span>
+                    </div>
+
+                    <!-- Tasks List Container -->
+                    <div class="tasks-list" id="tasks-list">
+                        <!-- Tasks will be injected here dynamically by app.js -->
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                <path d="M16 12l-4-4-4 4"/>
+                                <path d="M12 8v8"/>
+                            </svg>
+                            <p>No tasks found. Click "Create a new task..." to get started!</p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Authentication Card Overlay -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <div class="brand-logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="6" fill="#2563eb"/>
+                        <path d="M7 12L10.5 15.5L17 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>todo.</h2>
+                <p class="auth-subtitle">MINIMALIST WORKSPACE</p>
+                <h3 id="auth-form-title" class="auth-form-title">Sign In</h3>
+            </div>
+            
+            <button id="google-signin-btn" class="btn google-btn">
+                <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Continue with Google
+            </button>
+
+            <div class="auth-divider">
+                <span>or continue with email</span>
+            </div>
+            
+            <form id="auth-form" class="auth-form">
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="name@example.com" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" autocomplete="current-password">
+                </div>
+                
+                <div id="auth-error-msg" class="auth-error-msg hidden"></div>
+                
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary w-full">Sign In</button>
+            </form>
+            
+            <div id="auth-toggle-container" class="auth-toggle-container">
+                <span id="toggle-auth-text">Don't have an account?</span> <button type="button" id="toggle-auth-btn" class="auth-toggle-btn">Create account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Out Confirmation Modal -->
+    <div id="signout-modal" class="confirm-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="signout-modal-title">
+        <div class="confirm-modal glass-card">
+            <div class="confirm-modal-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </div>
+            <h3 id="signout-modal-title" class="confirm-modal-title">Sign Out?</h3>
+            <p class="confirm-modal-body">You'll be returned to the login screen. Your tasks are safely saved to the cloud.</p>
+            <div class="confirm-modal-actions">
+                <button id="signout-cancel-btn" class="btn btn-secondary">Stay Signed In</button>
+                <button id="signout-confirm-btn" class="btn btn-danger">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

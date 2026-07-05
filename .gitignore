@@ -1,0 +1,37 @@
+# Dependency directories
+node_modules/
+
+# Production output
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+npm-debug.log*
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+
+# IDE/Editor config
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Antigravity IDE - local agent skills config (machine-specific)
+.agents/
+skills-lock.json
+
+# Local environment variables
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.*.local
+
