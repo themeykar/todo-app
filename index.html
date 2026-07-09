@@ -9,6 +9,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    
+    <!-- SEO & Social Media Metadata (Open Graph & Twitter Cards) -->
+    <meta name="description" content="todo. is a premium, minimalist glassmorphic workspace and task coordinator integrated with Firebase to organize your daily productivity beautifully.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://todominimalist.vercel.app/">
+    <meta property="og:title" content="todo. | Minimalist Workspace">
+    <meta property="og:description" content="todo. is a premium, minimalist glassmorphic workspace and task coordinator integrated with Firebase to organize your daily productivity beautifully.">
+    <meta property="og:image" content="https://todominimalist.vercel.app/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://todominimalist.vercel.app/">
+    <meta property="twitter:title" content="todo. | Minimalist Workspace">
+    <meta property="twitter:description" content="todo. is a premium, minimalist glassmorphic workspace and task coordinator integrated with Firebase to organize your daily productivity beautifully.">
+    <meta property="twitter:image" content="https://todominimalist.vercel.app/og-image.jpg">
 </head>
 <body>
     <!-- Decorative Glowing Background Orbs -->
@@ -38,8 +55,10 @@
                     <span class="coordinates-text">UTC COORDINATES ACTIVE</span>
                 </div>
                 <div class="progress-widget">
-                    <span class="progress-label">Daily Progress:</span>
-                    <span id="daily-progress-pct" class="progress-value">0%</span>
+                    <div class="progress-text-row">
+                        <span class="progress-label">Daily Progress:</span>
+                        <span id="daily-progress-pct" class="progress-value">0%</span>
+                    </div>
                     <div class="progress-bar-container">
                         <div id="daily-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
                     </div>

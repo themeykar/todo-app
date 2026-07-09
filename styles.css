@@ -227,6 +227,13 @@ body {
     width: 160px;
 }
 
+.progress-text-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+}
+
 .progress-label {
     font-size: 0.7rem;
     color: var(--text-muted);
@@ -234,12 +241,10 @@ body {
 }
 
 .progress-value {
-    align-self: flex-end;
     font-family: var(--font-heading);
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--color-work);
-    margin-top: -1rem;
 }
 
 .progress-bar-container {
@@ -261,17 +266,27 @@ body {
 @media (max-width: 640px) {
     .app-header {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 1.25rem;
         padding: 1.25rem;
     }
     .header-info {
-        width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr auto;
         gap: 1rem;
+        align-items: center;
+        width: 100%;
     }
     .date-widget {
+        grid-column: 1;
         align-items: flex-start;
+    }
+    .user-profile {
+        grid-column: 2;
+    }
+    .progress-widget {
+        grid-column: 1 / span 2;
+        width: 100%;
     }
 }
 
